@@ -20,7 +20,18 @@
 <Grid RowDefinitions="Auto,*,Auto">
 
     <Border Grid.Row="0" Background="#333" Padding="8">
-        <TextBlock Text="Outer Window" Foreground="White"/>
+        <DockPanel>
+            <!-- Right side -->
+            <Button Content="Load" DockPanel.Dock="Right"/>
+            <Button Content="Save" DockPanel.Dock="Right"/>
+
+        <!-- Left side (last child fills the rest) -->
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <Button Content="GTK4"/>
+                <Button Content="QT"/>
+                <Button Content="GNOME"/>
+            </StackPanel>
+        </DockPanel>
     </Border>
 
     <!-- Middle: sidebar + main area -->
@@ -55,6 +66,7 @@
                 </Border>
 
             </Grid>
+
         </Border>
     </Grid>
 
