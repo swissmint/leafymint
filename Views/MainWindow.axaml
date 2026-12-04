@@ -15,8 +15,41 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <Grid 
+    ColumnDefinitions="200,*" 
+    RowDefinitions="Auto,*,Auto">
+
+    <!-- Header spans both columns -->
+    <Border 
+    Grid.Row="0" 
+    Grid.ColumnSpan="2" 
+    Background="SteelBlue">
+        <TextBlock Text="Header" Margin="10"/>
+    </Border>
+
+    <!-- Sidebar -->
+    <Border 
+    Grid.Row="1" 
+    Grid.Column="0" 
+    Background="LightGray">
+        <TextBlock Text="Sidebar"/>
+    </Border>
+
+    <!-- Main content -->
+    <Border 
+    Grid.Row="1" 
+    Grid.Column="1">
+        <TextBlock Text="Content"/>
+    </Border>
+
+    <!-- Footer spans both columns -->
+    <Border 
+    Grid.Row="2" 
+    Grid.ColumnSpan="2" 
+    Background="DimGray">
+        <TextBlock Text="Footer" Margin="10"/>
+    </Border>
+
+</Grid>
 
 </Window>
