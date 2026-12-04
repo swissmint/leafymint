@@ -15,41 +15,52 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <Grid 
-    ColumnDefinitions="200,*" 
-    RowDefinitions="Auto,*,Auto">
+    <!-- OUTER GRID: title bar / middle / status bar -->
+<!-- OUTER WINDOW: title / middle / status -->
+<Grid RowDefinitions="Auto,*,Auto">
 
-    <!-- Header spans both columns -->
-    <Border 
-    Grid.Row="0" 
-    Grid.ColumnSpan="2" 
-    Background="SteelBlue">
-        <TextBlock Text="Header" Margin="10"/>
+    <Border Grid.Row="0" Background="#333" Padding="8">
+        <TextBlock Text="Outer Window" Foreground="White"/>
     </Border>
 
-    <!-- Sidebar -->
-    <Border 
-    Grid.Row="1" 
-    Grid.Column="0" 
-    Background="LightGray">
-        <TextBlock Text="Sidebar"/>
-    </Border>
+    <!-- Middle: sidebar + main area -->
+    <Grid Grid.Row="1" ColumnDefinitions="200,*">
 
-    <!-- Main content -->
-    <Border 
-    Grid.Row="1" 
-    Grid.Column="1">
-        <TextBlock Text="Content"/>
-    </Border>
+        <Border Grid.Column="0" Background="LightGray">
+            <TextBlock Text="Sidebar" Margin="10"/>
+        </Border>
 
-    <!-- Footer spans both columns -->
-    <Border 
-    Grid.Row="2" 
-    Grid.ColumnSpan="2" 
-    Background="DimGray">
-        <TextBlock Text="Footer" Margin="10"/>
+        <!-- Main area holds the FAKE WINDOW -->
+        <Border Grid.Column="1" Margin="20"
+                BorderBrush="Black" BorderThickness="2">
+
+            <!-- INNER WINDOW: same layout again -->
+            <Grid RowDefinitions="Auto,*,Auto">
+
+                <Border Grid.Row="0" Background="#555" Padding="6">
+                    <TextBlock Text="Inner Window" Foreground="White"/>
+                </Border>
+
+                <Grid Grid.Row="1" ColumnDefinitions="120,*">
+                    <Border Grid.Column="0" Background="#DDD">
+                        <TextBlock Text="Side" Margin="8"/>
+                    </Border>
+                    <Border Grid.Column="1" Background="White">
+                        <TextBlock Text="Content" Margin="8"/>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" Background="CadetBlue" Padding="4">
+                    <TextBlock Text="Inner status" Foreground="White"/>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Background="SteelBlue" Padding="4">
+        <TextBlock Text="Outer status" Foreground="White"/>
     </Border>
 
 </Grid>
-
 </Window>
