@@ -24,10 +24,13 @@
             <!-- Right side -->
             <Button Content="Load" DockPanel.Dock="Right"/>
             <Button Content="Save" DockPanel.Dock="Right"/>
+            <Button Content="Text Help" DockPanel.Dock="Right"/>
 
         <!-- Left side (last child fills the rest) -->
             <StackPanel Orientation="Horizontal" Spacing="4">
                 <Button Content="GTK4"/>
+                <Button Content="GTK3"/>
+                <Button Content="GTK2"/>
                 <Button Content="QT"/>
                 <Button Content="GNOME"/>
             </StackPanel>
