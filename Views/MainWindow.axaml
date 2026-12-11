@@ -28,9 +28,11 @@
 
         <!-- Left side (last child fills the rest) -->
             <StackPanel Orientation="Horizontal" Spacing="4">
-                <Button Content="GTK4"/>
-                <Button Content="GTK3"/>
-                <Button Content="GTK2"/>
+                <Button Content="GTK4.0"/>
+                <Button Content="GTK3.0"/>
+                <Button Content="GTK3.0 Dark"/>
+                <Button Content="GTK2.0"/>
+                <Button Content="CINNAMON"/>
                 <Button Content="QT"/>
                 <Button Content="GNOME"/>
             </StackPanel>
