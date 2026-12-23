@@ -10,74 +10,133 @@
         Title="GetStartedApp">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <!-- OUTER GRID: title bar / middle / status bar -->
-<!-- OUTER WINDOW: title / middle / status -->
-<Grid RowDefinitions="Auto,*,Auto">
+    <Grid 
+    RowDefinitions="50,*,25"
+    ShowGridLines="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" MinWidth="100"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*" MinWidth="300"/>
+        </Grid.ColumnDefinitions><!---->
 
-    <Border Grid.Row="0" Background="#333" Padding="8">
-        <DockPanel>
-            <!-- Right side -->
-            <Button Content="Load" DockPanel.Dock="Right"/>
-            <Button Content="Save" DockPanel.Dock="Right"/>
-            <Button Content="Text Help" DockPanel.Dock="Right"/>
+        <!-- Top bar -->
+        <Border Grid.Row="0"
+                        Grid.Column="0" 
+                        Grid.ColumnSpan="3"
+                        Background="#333" 
+                        Padding="8">
+            <DockPanel>
+                <Button Content="Load" DockPanel.Dock="Right"/>
+                <Button Content="Save" DockPanel.Dock="Right"/>
+                <Button Content="Text Help" DockPanel.Dock="Right"/>
 
-        <!-- Left side (last child fills the rest) -->
-            <StackPanel Orientation="Horizontal" Spacing="4">
-                <Button Content="GTK4.0"/>
-                <Button Content="GTK3.0"/>
-                <Button Content="GTK3.0 Dark"/>
-                <Button Content="GTK2.0"/>
-                <Button Content="CINNAMON"/>
-                <Button Content="QT"/>
-                <Button Content="GNOME"/>
-            </StackPanel>
-        </DockPanel>
-    </Border>
-
-    <!-- Middle: sidebar + main area -->
-    <Grid Grid.Row="1" ColumnDefinitions="200,*">
-
-        <Border Grid.Column="0" Background="LightGray">
-            <TextBlock Text="Sidebar" Margin="10"/>
+                <TabStrip 
+                x:Name="TargetStrip" 
+                SelectedIndex="0" 
+                Foreground="White">
+                    <TabStripItem Content="GTK4.0"/>
+                    <TabStripItem Content="GTK3.0"/>
+                    <TabStripItem Content="GTK3.0 Dark"/>
+                    <TabStripItem Content="GTK2.0"/>
+                    <TabStripItem Content="CINNAMON"/>
+                    <TabStripItem Content="QT"/>
+                    <TabStripItem Content="GNOME"/>
+                </TabStrip>
+            </DockPanel>
         </Border>
 
-        <!-- Main area holds the FAKE WINDOW -->
-        <Border Grid.Column="1" Margin="20"
-                BorderBrush="Black" BorderThickness="2">
+        <!-- Middle: sidebar | splitter | main area -->
+            <!-- Column 0: sidebar -->
+            <Border Grid.Row="1"
+                            Grid.Column="0" 
+                            Background="LightGray">
+                <Carousel SelectedIndex="{Binding ElementName=TargetStrip, Path=SelectedIndex}">
 
-            <!-- INNER WINDOW: same layout again -->
-            <Grid RowDefinitions="Auto,*,Auto">
+                                <StackPanel Margin="16"> 
+                                    <TextBlock Text="GTK4.0 settings"/>
+                                    <Button Content="hello"/>
+                                </StackPanel>
 
-                <Border Grid.Row="0" Background="#555" Padding="6">
-                    <TextBlock Text="Inner Window" Foreground="White"/>
-                </Border>
+                                <StackPanel Margin="16">  
+                                    <TextBlock Text="GTK3.0 settings"/>
+                                </StackPanel>
 
-                <Grid Grid.Row="1" ColumnDefinitions="120,*">
-                    <Border Grid.Column="0" Background="#DDD">
-                        <TextBlock Text="Side" Margin="8"/>
+                                <StackPanel Margin="16">  
+                                    <TextBlock Text="GTK3.0 Dark settings"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="16">  
+                                    <TextBlock Text="GTK2.0 settings"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="16">  
+                                    <TextBlock Text="Cinnamon settings"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="16"> 
+                                    <TextBlock Text="Qt settings"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="16">  
+                                    <TextBlock Text="GNOME settings"/>
+                                </StackPanel>
+
+                            </Carousel>
+            </Border>
+
+            <!-- Column 1: the bar you drag with the mouse -->
+            <GridSplitter Grid.Row="1" Grid.Column="1" Background="Gray" ResizeDirection="Columns"/>
+
+            <!-- Column 2: main area -->
+        <Border Grid.Row="1" Grid.Column="1" Margin="50"
+                    BorderBrush="Black" BorderThickness="2"
+                    Background="#6e6e6e6e">
+
+                <Grid RowDefinitions="200,200,200"
+                            ColumnDefinitions="200,200,200"      
+                            ShowGridLines="True">
+                                <TextBlock Text="r 0 c 0" Grid.Row="0" Grid.Column="0"/>
+                                <TextBlock Text="r 1 c 0" Grid.Row="1" Grid.Column="0"/>
+                                <TextBlock Text="r 2 c 0" Grid.Row="2" Grid.Column="0"/>
+                                <TextBlock Text="r 0 c 1" Grid.Row="0" Grid.Column="1"/>
+                                <TextBlock Text="r 1 c 1" Grid.Row="1" Grid.Column="1"/>
+                                <TextBlock Text="r 2 c 1" Grid.Row="2" Grid.Column="1"/>
+                                <TextBlock Text="r 0 c 2" Grid.Row="0" Grid.Column="2"/>
+                                <TextBlock Text="r 1 c 2" Grid.Row="1" Grid.Column="2"/>
+                                <TextBlock Text="r 2 c 2" Grid.Row="2" Grid.Column="2"/>
+
+                  <!-- 
+                    <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Background="#555" Padding="6">
+                        <TextBlock Text="Inner Window" Foreground="White"/>
                     </Border>
-                    <Border Grid.Column="1" Background="White">
-                        <TextBlock Text="Content" Margin="8"/>
-                    </Border>
+
+                    <Grid Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" RowDefinitions="120,*">
+
+                        <Border Grid.Row="0"  Background="#DDD">
+                            <TextBlock Text="Side" Margin="8"/>
+                        </Border>
+
+                         
+                        <Border Grid.Row="1" Background="White">
+                            <TextBox Text="stuff"/>
+                        </Border>
+
+                    </Grid>
+
+                    <Border Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" Background="CadetBlue" Padding="4">
+                        <TextBlock Text="Inner status" Foreground="White"/>
+                    </Border>-->
+
                 </Grid>
+            </Border>
 
-                <Border Grid.Row="2" Background="CadetBlue" Padding="4">
-                    <TextBlock Text="Inner status" Foreground="White"/>
-                </Border>
+        <!-- Bottom status bar-->
+        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Background="SteelBlue" Padding="4">
+            <TextBlock Text="Outer status" Foreground="White"/>
+        </Border> 
 
-            </Grid>
-
-        </Border>
     </Grid>
-
-    <Border Grid.Row="2" Background="SteelBlue" Padding="4">
-        <TextBlock Text="Outer status" Foreground="White"/>
-    </Border>
-
-</Grid>
 </Window>
