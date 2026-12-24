@@ -12,10 +12,8 @@
     <Design.DataContext>
         <vm:MainViewModel />
     </Design.DataContext>
-
-    <Grid 
-    RowDefinitions="50,*,25"
-    ShowGridLines="True">
+<!--ShowGridLines="True"-->
+    <Grid  RowDefinitions="50,*,23">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="200" MinWidth="100"/>
                 <ColumnDefinition Width="5"/>
@@ -91,13 +89,16 @@
             <GridSplitter Grid.Row="1" Grid.Column="1" Background="Gray" ResizeDirection="Columns"/>
 
             <!-- Column 2: main area -->
-        <Border Grid.Row="1" Grid.Column="1" Margin="50"
+        <Border Grid.Row="1" Grid.Column="2" Margin="50"
                     BorderBrush="Black" BorderThickness="2"
-                    Background="#6e6e6e6e">
+                    Background="#333">
 
-                <Grid RowDefinitions="200,200,200"
-                            ColumnDefinitions="200,200,200"      
-                            ShowGridLines="True">
+                <Grid RowDefinitions="50,*,50"
+                            ColumnDefinitions="50, *, 50"      
+                            ShowGridLines="True"
+                            Background="#90c9ff" 
+                            >
+
                                 <TextBlock Text="r 0 c 0" Grid.Row="0" Grid.Column="0"/>
                                 <TextBlock Text="r 1 c 0" Grid.Row="1" Grid.Column="0"/>
                                 <TextBlock Text="r 2 c 0" Grid.Row="2" Grid.Column="0"/>
@@ -106,7 +107,8 @@
                                 <TextBlock Text="r 2 c 1" Grid.Row="2" Grid.Column="1"/>
                                 <TextBlock Text="r 0 c 2" Grid.Row="0" Grid.Column="2"/>
                                 <TextBlock Text="r 1 c 2" Grid.Row="1" Grid.Column="2"/>
-                                <TextBlock Text="r 2 c 2" Grid.Row="2" Grid.Column="2"/>
+                                <TextBlock Background="#e20d0d" Text="r 2 c 2" Grid.Row="2" Grid.Column="2"/>
+
 
                   <!-- 
                     <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Background="#555" Padding="6">
