@@ -13,7 +13,7 @@
         <vm:MainViewModel />
     </Design.DataContext>
 <!--ShowGridLines="True"-->
-    <Grid  RowDefinitions="50,*,23">
+    <Grid  RowDefinitions="50,*,30">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="200" MinWidth="10"/>
                 <ColumnDefinition Width="5"/>
@@ -41,6 +41,12 @@
                         <Style Selector="TabStripItem:selected">
                             <Setter Property="Foreground" Value="White"/>
                         </Style>
+                         <Style Selector="TabStripItem:selected /template/ Border#PART_LayoutRoot">
+                            <Setter Property="TextElement.Foreground" Value="#ffff96"/>
+                        </Style>
+                        <Style Selector="TabStripItem">
+                            <Setter Property="Padding" Value="0, 0, 10, 17"/>
+                        </Style>   
                     </TabStrip.Styles>
                     <TabStripItem Content="GTK4.0"/>
                     <TabStripItem Content="GTK3.0"/>
@@ -62,16 +68,32 @@
                 <Carousel SelectedIndex="{Binding ElementName=TargetStrip, Path=SelectedIndex}">
 
                                 <StackPanel Margin="16"> 
-                                    <TextBlock Text="GTK4.0 settings"/>
-                                    <Button Content="hello"/>
-                                    <Slider x:Name="slider" />
-                                    <ColorPicker Color="#FF5733" />   
+
+
+                                    
+                                    <TextBlock Text="Top"/>
+                                    <TextBox Text="{Binding HexTextTop, Mode=TwoWay}"/>
+                                    <ColorPicker Color="{Binding Gtk4ColorTop, Mode=TwoWay}" />  
+
+                                    <TextBlock Text="Middle"/>
+                                    <TextBox Text="{Binding HexTextMiddle, Mode=TwoWay}"/>
+                                    <ColorPicker Color="{Binding Gtk4ColorMiddle, Mode=TwoWay}" />  
+
+                                    <TextBlock Text="Down"/>
+                                    <TextBox Text="{Binding HexTextDown, Mode=TwoWay}"/>
+                                    <ColorPicker Color="{Binding Gtk4ColorDown, Mode=TwoWay}" />  
+                                    
                                     <ComboBox SelectedIndex="0" PlaceholderText="Pick one">
                                         <ComboBoxItem Content="GTK4.0"/>
                                         <ComboBoxItem Content="GTK3.0"/>
                                         <ComboBoxItem Content="Cinnamon"/>
-                                    </ComboBox>   
-                                    <TextBox/>
+                                    </ComboBox>
+
+                                    <Button Content="hello"/>
+
+                                    <TextBox Text="{Binding CornersRounding, Mode=TwoWay}"/>
+                                    <Slider x:Name="slider" Value="{Binding CornersRounding, Mode=TwoWay}" /> 
+                                    
                                 </StackPanel>
 
                                 <StackPanel Margin="16">  
@@ -127,23 +149,21 @@
 
 -->
                  
-                    <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Background="#555" Padding="6">
+                    <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                    Padding="6"
+                    CornerRadius="{Binding CornersRounding, Mode=TwoWay}"
+                    Background="{Binding HexTextTop, Mode=TwoWay}">
                         <TextBlock Text="Inner Window" Foreground="White"/>
                     </Border>
 
-                    <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"  ColumnDefinitions="120,*" ShowGridLines="True">
-                        <Border Grid.Column="0"  Background="#DDD">
+                        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                        Background="{Binding HexTextMiddle, Mode=TwoWay}" >
                             <TextBlock Text="Side" Margin="8"/>
                         </Border>
 
-                         
-                        <Border Grid.Column="1" Background="White">
-                            <TextBox Text="stuff"/>
-                        </Border>
-
-                    </Grid>
-
-                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"  Background="CadetBlue" Padding="4">
+                    <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"  
+                    Background="{Binding HexTextDown, Mode=TwoWay}" Padding="2"
+                    CornerRadius="{Binding CornersRounding, Mode=TwoWay}">
                         <TextBlock Text="Inner status" Foreground="White"/>
                     </Border>
 
@@ -152,7 +172,13 @@
 
         <!-- Bottom status bar-->
         <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Background="SteelBlue" Padding="4">
-            <TextBlock Text="Outer status" Foreground="White"/>
+            
+              <DockPanel>
+                <TextBlock Text="Outer status" Foreground="White"/>
+                <Button Content="show raw" DockPanel.Dock="Right"/>
+                <Button Content="show normal" DockPanel.Dock="Right"/>
+                <Button Content="Text Help" DockPanel.Dock="Right"/>
+                </DockPanel>
         </Border> 
 
     </Grid>
